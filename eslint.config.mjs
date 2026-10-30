@@ -7,11 +7,9 @@ export default defineConfig(
   {
     ignores: [
       'esm/*',
-      'esm_*/*',
       'crate/',
       'scripts/*',
       'src/wasm/*',
-      'benchmarks/*',
       'dist/**/*',
       '*.js',
       '*.mjs',

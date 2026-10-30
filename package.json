@@ -40,7 +40,6 @@
     "build:es5": "tsc --module commonjs --moduleResolution bundler --outDir dist",
     "postbuild:es5": "echo '{\"type\": \"commonjs\"}' > dist/package.json",
     "build": "pnpm build:wasm && pnpm build:esm && pnpm build:es5",
-    "benchonly": "vitest bench",
     "coverage": "pnpm test --coverage",
     "preversion": "pnpm check:wasm && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test --run && pnpm build && pnpm test:pack",
     "version": "git-cliff --tag v$npm_package_version --unreleased --prepend CHANGELOG.md && git add CHANGELOG.md",
