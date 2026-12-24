@@ -68,6 +68,27 @@ describe('inflateRaw', () => {
   })
 })
 
+// Checked by `pnpm typecheck`, which fails on an unused @ts-expect-error
+test('the exports type their arguments and results', async () => {
+  const input = zlib(bytes(10))
+  const lengths = Uint32Array.of(input.length)
+  // @ts-expect-error a string is not compressed bytes
+  await expect(inflateRaw('text', 10)).rejects.toThrow()
+  // @ts-expect-error nor is it a list of offsets
+  const batch = inflateRawBatch(input, 'text', lengths, 10)
+  await expect(batch).rejects.toThrow()
+
+  const { offsets } = await inflateRawBatch(
+    input,
+    Uint32Array.of(0),
+    lengths,
+    10,
+  )
+  // @ts-expect-error offsets are numbers
+  const first: string = offsets[0]
+  expect(first).toBe(0)
+})
+
 describe('inflateRawUnknownSize', () => {
   test('grows to fit', async () => {
     // 4x the compressed length is the first guess, so a highly compressible
