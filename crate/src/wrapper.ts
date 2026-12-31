@@ -4,7 +4,7 @@ import {
   inflate_raw,
   inflate_raw_batch,
   inflate_raw_unknown_size,
-} from '../wasm-bindgen/inflate_wasm.js'
+} from '../wasm-bindgen/inflate_wasm_bg.js'
 
 let wasm: WebAssembly.Exports | null = null
 let initPromise: Promise<WebAssembly.Exports> | null = null
@@ -24,6 +24,12 @@ async function init(): Promise<WebAssembly.Exports> {
       './inflate_wasm_bg.js': bg,
     })
     bg.__wbg_set_wasm(instance.exports)
+    // __wbindgen_start fills the table wasm-bindgen keeps JS values in. Its own
+    // entry module calls it, but that one expects a bundler-instantiated wasm.
+    const start = instance.exports.__wbindgen_start
+    if (typeof start === 'function') {
+      start()
+    }
     wasm = instance.exports
     return wasm
   })()
