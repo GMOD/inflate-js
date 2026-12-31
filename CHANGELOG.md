@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/GMOD/inflate-js/compare/v1.0.1...v1.1.0) (2026-12-31)
+
+### Chores
+
+- Libdeflate 1.25.2 -> 1.27.1, wasm-bindgen 0.2.126 -> 0.2.132 ([81ab0b4](https://github.com/GMOD/inflate-js/commit/81ab0b4286286cbb45ec5e80bf0306598cdd8d49))
+
 ## [1.0.1](https://github.com/GMOD/inflate-js/compare/v1.0.0...v1.0.1) (2026-12-26)
 
 ### Bug Fixes
